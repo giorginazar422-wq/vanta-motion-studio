@@ -2,7 +2,7 @@
 // PAGES_BASE is the repository subpath, e.g. "/vanta/". In GitHub Actions it is derived from the
 // repository name. The seven scroll films must be present in media/ (they are not in the Lovable
 // repository, where they are served from its CDN).
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -45,11 +45,17 @@ renameSync(join(out, "_shell.html"), join(out, "index.html"));
 // GitHub Pages serves 404.html for unknown paths, which lets a refreshed deep link start the app.
 cpSync(join(out, "index.html"), join(out, "404.html"));
 // Real directories return HTTP 200 instead of the Pages 404 fallback on refresh.
-for (const route of ["about", "collection", "performance", "contact", "account", "admin", "reset-password"]) {
+for (const route of ["about", "collection", "performance", "contact", "account", "admin", "reset-password", "shop", "shop/noctis", "shop/aura", "shop/rift", "cart", "checkout"]) {
   mkdirSync(join(out, route), { recursive: true });
   cpSync(join(out, "index.html"), join(out, route, "index.html"));
 }
 writeFileSync(join(out, ".nojekyll"), "");
 mkdirSync(join(out, "media"), { recursive: true });
-for (const file of films) cpSync(join("media", file), join(out, "media", file));
+for (const file of films) {
+  const input = join("media", file);
+  const webm = join(out, "media", file.replace(/\.mp4$/, ".webm"));
+  cpSync(input, join(out, "media", file));
+  execFileSync("ffmpeg", ["-v","error","-y","-i",input,"-an","-vf","scale=-2:540",
+    "-c:v","libvpx-vp9","-crf","33","-b:v","0","-deadline","realtime","-cpu-used","6","-g","15","-threads","2",webm], {stdio:"inherit"});
+}
 console.log(`GitHub Pages build ready in ${out} for ${base}`);

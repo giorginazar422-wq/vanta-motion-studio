@@ -249,3 +249,26 @@ h1,h2,h3{color:var(--text-blue)}em,.hero-content h1 span,.featured-info h3,.tele
 .continuous-backdrop:has(.film-fallback){background:radial-gradient(120% 90% at 70% 20%,color-mix(in oklch,var(--text-blue) 22%,var(--background)),var(--background) 70%)}
 .email-auth{display:flex;flex-direction:column;gap:18px;text-align:left;margin:26px 0 8px}
 .email-auth-links{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
+
+/* VANTA concept store: intentionally uses the same type and palette as the showroom. */
+.shop-section { max-width: 1280px; margin-inline: auto; color: #f1f5f9; }
+.shop-section a:not(.button-primary) { color: #9cd7ff; text-decoration: underline; text-underline-offset: .24em; }
+.shop-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; }
+.shop-bar, .shop-card>div, .shop-form { display: grid; gap: 1rem; }
+.shop-bar { grid-template-columns: 1fr auto; align-items: center; margin-bottom: 1.5rem; }
+.shop-card, .shop-form, .shop-success { border: 1px solid #354459; background: #121923; }
+.shop-card>div, .shop-form, .shop-success { padding: clamp(1rem,3vw,2rem); }
+.shop-card img, .shop-detail img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.shop-price { font-size: clamp(1.35rem,3vw,2rem); font-weight: 700; margin-block: .65rem; }
+.shop-card h2, .shop-success h2 { font-size: clamp(1.7rem,4vw,3rem); }
+.shop-detail { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+.shop-detail .button-primary { margin-block: 1rem; }
+.shop-lines { margin-block: 1rem; padding: 0; list-style: none; }
+.shop-lines li { display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: center; gap: 1rem; padding: 1rem; border-bottom: 1px solid #354459; }
+.shop-lines label, .shop-lines li div, .shop-form label { display: grid; gap: .3rem; }
+.shop-form { max-width: 36rem; }
+.shop-lines select, .shop-form input, .shop-form select { padding: .7rem; background: #0c1118; color: #f1f5f9; border: 1px solid #60748b; }
+.shop-lines button { color: #9cd7ff; cursor: pointer; text-decoration: underline; }
+.shop-section :focus-visible { outline: 2px solid #9cd7ff; outline-offset: 4px; }
+.shop-section button:disabled { opacity: .55; cursor: default; }
+@media(max-width:800px) { .shop-grid,.shop-detail {grid-template-columns: 1fr;} .shop-lines li {grid-template-columns: 1fr 1fr;} }

@@ -13,10 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ShopIndexRouteImport } from './routes/shop.index'
+import { Route as ShopModelIdRouteImport } from './routes/shop.$modelId'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicReservationNoticeRouteImport } from './routes/api/public/reservation-notice'
 
@@ -40,6 +45,16 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CollectionRoute = CollectionRouteImport.update({
   id: '/collection',
   path: '/collection',
@@ -60,6 +75,21 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopModelIdRoute = ShopModelIdRouteImport.update({
+  id: '/$modelId',
+  path: '/$modelId',
+  getParentRoute: () => ShopRoute,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -77,10 +107,15 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/collection': typeof CollectionRoute
   '/contact': typeof ContactRoute
   '/performance': typeof PerformanceRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRouteWithChildren
+  '/shop/$modelId': typeof ShopModelIdRoute
+  '/shop/': typeof ShopIndexRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/reservation-notice': typeof ApiPublicReservationNoticeRoute
 }
@@ -89,10 +124,14 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/collection': typeof CollectionRoute
   '/contact': typeof ContactRoute
   '/performance': typeof PerformanceRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/shop/$modelId': typeof ShopModelIdRoute
+  '/shop': typeof ShopIndexRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/reservation-notice': typeof ApiPublicReservationNoticeRoute
 }
@@ -102,10 +141,15 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/collection': typeof CollectionRoute
   '/contact': typeof ContactRoute
   '/performance': typeof PerformanceRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRouteWithChildren
+  '/shop/$modelId': typeof ShopModelIdRoute
+  '/shop/': typeof ShopIndexRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/reservation-notice': typeof ApiPublicReservationNoticeRoute
 }
@@ -116,10 +160,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/account'
     | '/admin'
+    | '/cart'
+    | '/checkout'
     | '/collection'
     | '/contact'
     | '/performance'
     | '/reset-password'
+    | '/shop'
+    | '/shop/$modelId'
+    | '/shop/'
     | '/api/public/contact'
     | '/api/public/reservation-notice'
   fileRoutesByTo: FileRoutesByTo
@@ -128,10 +177,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/account'
     | '/admin'
+    | '/cart'
+    | '/checkout'
     | '/collection'
     | '/contact'
     | '/performance'
     | '/reset-password'
+    | '/shop/$modelId'
+    | '/shop'
     | '/api/public/contact'
     | '/api/public/reservation-notice'
   id:
@@ -140,10 +193,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/account'
     | '/admin'
+    | '/cart'
+    | '/checkout'
     | '/collection'
     | '/contact'
     | '/performance'
     | '/reset-password'
+    | '/shop'
+    | '/shop/$modelId'
+    | '/shop/'
     | '/api/public/contact'
     | '/api/public/reservation-notice'
   fileRoutesById: FileRoutesById
@@ -153,10 +211,13 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
   AdminRoute: typeof AdminRoute
+  CartRoute: typeof CartRoute
+  CheckoutRoute: typeof CheckoutRoute
   CollectionRoute: typeof CollectionRoute
   ContactRoute: typeof ContactRoute
   PerformanceRoute: typeof PerformanceRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ShopRoute: typeof ShopRouteWithChildren
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicReservationNoticeRoute: typeof ApiPublicReservationNoticeRoute
 }
@@ -191,6 +252,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/collection': {
       id: '/collection'
       path: '/collection'
@@ -219,6 +294,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/': {
+      id: '/shop/'
+      path: '/'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/$modelId': {
+      id: '/shop/$modelId'
+      path: '/$modelId'
+      fullPath: '/shop/$modelId'
+      preLoaderRoute: typeof ShopModelIdRouteImport
+      parentRoute: typeof ShopRoute
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -236,15 +332,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ShopRouteChildren {
+  ShopModelIdRoute: typeof ShopModelIdRoute
+  ShopIndexRoute: typeof ShopIndexRoute
+}
+
+const ShopRouteChildren: ShopRouteChildren = {
+  ShopModelIdRoute: ShopModelIdRoute,
+  ShopIndexRoute: ShopIndexRoute,
+}
+
+const ShopRouteWithChildren = ShopRoute._addFileChildren(ShopRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
   AdminRoute: AdminRoute,
+  CartRoute: CartRoute,
+  CheckoutRoute: CheckoutRoute,
   CollectionRoute: CollectionRoute,
   ContactRoute: ContactRoute,
   PerformanceRoute: PerformanceRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ShopRoute: ShopRouteWithChildren,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicReservationNoticeRoute: ApiPublicReservationNoticeRoute,
 }
