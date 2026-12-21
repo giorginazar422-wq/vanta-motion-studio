@@ -1,0 +1,9 @@
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {Cinema} from '@/components/vanta/cinema';
+import {ArrowUpRight} from 'lucide-react';
+import {metadata,PageHeading} from '@/components/vanta/layout';
+import {mediaUrl} from '@/lib/site';
+import craft from '@/assets/atelier-long.mp4.asset.json';
+import cockpit from '@/assets/cockpit-long.mp4.asset.json';
+export const Route=createFileRoute('/about')({head:()=>metadata('Our world','The philosophy, precision and uncompromising craftsmanship behind VANTA.'),component:About});
+function About(){return <><PageHeading number="01" title="DRIVEN BY PASSION." accent="DEFINED BY OBSESSION." description="VANTA is more than an automotive collection. It is a belief that the extraordinary deserves a world of its own."/><section className="section about-image"><div><span className="eyebrow">THE ART OF MAKING A DIFFERENCE</span><h2>NOT MORE.<br/><em>MORE MEANINGFUL.</em></h2></div></section><section className="section intro-grid"><h2>PRECISION IS OUR LANGUAGE.<br/><em>EMOTION IS OUR PURPOSE.</em></h2><p className="body-muted">We bring together the beauty of automotive design and the thrill of engineering. A curated concept collection for those who see more than a machine. Every encounter is personal. Every detail is intentional.</p></section><Cinema src={mediaUrl(craft)} title="CRAFT WITHOUT" accent="COMPROMISE." eyebrow="01 / THE ATELIER" label="Scroll-controlled atelier video"/><Cinema src={mediaUrl(cockpit)} title="A WORLD BUILT" accent="AROUND YOU." eyebrow="02 / THE COCKPIT" label="Scroll-controlled cockpit video"/><section className="closing-cta"><h2>EXPERIENCE THE<br/><em>VANTA DIFFERENCE.</em></h2><Link to="/performance" hash="circuit" className="button-primary">Experience video scroll <ArrowUpRight size={18}/></Link></section></>}
